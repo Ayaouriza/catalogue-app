@@ -1,0 +1,23 @@
+<div>
+  <a routerLink="/produits" class="btn-retour" style="display: inline-block; margin-bottom: 15px;">← Retour à la liste</a>
+
+  @if (produit) {
+    <div class="fiche-produit" style="border: 2px solid #1A1A2E; padding: 20px; border-radius: 8px;">
+      <h1>{{ produit.nom }}</h1>
+      <p class="categorie">🏠 Categorie: {{ produit.categorie }}</p>
+      <p class="description"><strong>Description :</strong> {{ produit.description }}</p>
+      <p class="prix" style="font-size: 1.2em; font-weight: bold;">Prix : {{ produit.prix | currency:'MAD':'code':'1.0-0' }}</p>
+      <p>
+        Disponibilité :
+        @if (produit.enStock) { <span style="color: green; font-weight: bold;">En stock</span> }
+        @else { <span style="color: red; font-weight: bold;">Rupture de stock</span> }
+      </p>
+    </div>
+  } @else {
+    <div class="not-found" style="color: red; padding: 20px; border: 1px dashed red;">
+      <h2>❌ Produit introuvable</h2>
+      <p>Aucun produit avec l'identifiant : {{ id }}</p>
+      <a routerLink="/produits">Voir tous les produits</a>
+    </div>
+  }
+</div>

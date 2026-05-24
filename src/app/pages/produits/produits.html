@@ -1,0 +1,16 @@
+<div>
+  <h1>Catalogue ({{ produits.length }} produit(s))</h1>
+  <div class="grille-produits" style="display: flex; gap: 20px; flex-wrap: wrap;">
+    @for (p of produits; track p.id) {
+      <div class="carte-produit" style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; width: 200px;">
+        <h3>{{ p.nom }}</h3>
+        <p class="categorie" style="color: gray; font-size: 0.9em;">{{ p.categorie }}</p>
+        <p class="prix" style="font-weight: bold;">{{ p.prix | currency: 'MAD': 'code': '1.0-0' }}</p>
+        <p [style.color]="p.enStock ? 'green' : 'red'">
+          {{ p.enStock ? 'En stock' : 'Rupture' }}
+        </p>
+        <a [routerLink]="['/produits', p.id]" class="btn-detail" style="color: #DD0031; text-decoration: none; font-weight: bold;">Voir le détail →</a>
+      </div>
+    }
+  </div>
+</div>
